@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://blh6r78yy4n4x"]
+[gd_scene format=3 uid="uid://blh6r78yy4n4x"]
 
 [ext_resource type="Script" uid="uid://b0mb21mp27eyv" path="res://addons/range_container/range_container.gd" id="1_keqt5"]
 [ext_resource type="Texture2D" uid="uid://cuvru6lbda7ps" path="res://examples/range_container/progress.svg" id="2_8du0b"]
@@ -54,7 +54,7 @@ border_color = Color(0, 0, 0, 0.501961)
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="Example" type="MarginContainer"]
+[node name="Example" type="MarginContainer" unique_id=1363666817]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -65,17 +65,17 @@ theme_override_constants/margin_top = 64
 theme_override_constants/margin_right = 64
 theme_override_constants/margin_bottom = 64
 
-[node name="Box" type="HBoxContainer" parent="."]
+[node name="Box" type="HBoxContainer" parent="." unique_id=1173346612]
 layout_mode = 2
 theme_override_constants/separation = 64
 
-[node name="Left" type="VBoxContainer" parent="Box"]
+[node name="Left" type="VBoxContainer" parent="Box" unique_id=1781511350]
 custom_minimum_size = Vector2(512, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_constants/separation = 32
 
-[node name="Title" type="Label" parent="Box/Left"]
+[node name="Title" type="Label" parent="Box/Left" unique_id=478926056]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
@@ -84,13 +84,13 @@ text = "RangeContainer"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Panel" type="PanelContainer" parent="Box/Left"]
+[node name="Panel" type="PanelContainer" parent="Box/Left" unique_id=170444163]
 clip_contents = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_8qgki")
 
-[node name="RangeContainer" type="ScrollContainer" parent="Box/Left/Panel" node_paths=PackedStringArray("shared_vertical_range")]
+[node name="RangeContainer" type="ScrollContainer" parent="Box/Left/Panel" unique_id=630415174 node_paths=PackedStringArray("shared_vertical_range")]
 clip_contents = false
 layout_mode = 2
 size_flags_vertical = 3
@@ -99,7 +99,7 @@ script = ExtResource("1_keqt5")
 shared_vertical_range = [NodePath("../../../Box/Container/Box/Box/VScrollBar"), NodePath("../../../Box/Container/Box/Box/VSlider"), NodePath("../../../Box/Container/Box/Box/TextureProgressBar"), NodePath("../../../Box/Container/Box/HSlider"), NodePath("../../../Box/Container/Box/HScrollBar"), NodePath("../../../Box/Container/Box/SpinBox"), NodePath("../../../Box/Container/Box/ProgressBar")]
 metadata/_edit_group_ = true
 
-[node name="Margin" type="MarginContainer" parent="Box/Left/Panel/RangeContainer"]
+[node name="Margin" type="MarginContainer" parent="Box/Left/Panel/RangeContainer" unique_id=1056360011]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_left = 0
@@ -107,12 +107,12 @@ theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 0
 
-[node name="Box" type="VBoxContainer" parent="Box/Left/Panel/RangeContainer/Margin"]
+[node name="Box" type="VBoxContainer" parent="Box/Left/Panel/RangeContainer/Margin" unique_id=346167839]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 20
 
-[node name="Label1" type="Label" parent="Box/Left/Panel/RangeContainer/Margin/Box"]
+[node name="Label1" type="Label" parent="Box/Left/Panel/RangeContainer/Margin/Box" unique_id=1755085458]
 custom_minimum_size = Vector2(128, 64)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -123,144 +123,144 @@ theme_override_styles/normal = SubResource("StyleBoxLine_rro5x")
 text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magnam aliquam quaerat voluptatem."
 autowrap_mode = 2
 
-[node name="Letters" type="HFlowContainer" parent="Box/Left/Panel/RangeContainer/Margin/Box"]
+[node name="Letters" type="HFlowContainer" parent="Box/Left/Panel/RangeContainer/Margin/Box" unique_id=857777733]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/h_separation = 20
 theme_override_constants/v_separation = 20
 last_wrap_alignment = 1
 
-[node name="Button1" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button1" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=1120189151]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "A"
 
-[node name="Button2" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button2" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=368198856]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "B"
 
-[node name="Button3" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button3" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=218492851]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "C"
 
-[node name="Button4" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button4" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=1889463460]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "D"
 
-[node name="Button5" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button5" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=265063899]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "E"
 
-[node name="Button6" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button6" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=1727850907]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "F"
 
-[node name="Button7" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button7" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=1878554777]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "G"
 
-[node name="Button8" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button8" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=555311668]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "H"
 
-[node name="Button9" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button9" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=1123744391]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "I"
 
-[node name="Button10" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button10" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=1634870752]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "J"
 
-[node name="Button11" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button11" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=1086450866]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "K"
 
-[node name="Button12" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button12" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=1679382258]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "L"
 
-[node name="Button13" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button13" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=675360237]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "M"
 
-[node name="Button14" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button14" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=1701490855]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "N"
 
-[node name="Button15" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button15" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=2132632452]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "O"
 
-[node name="Button16" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button16" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=1441562303]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "P"
 
-[node name="Button17" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button17" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=2039625139]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "Q"
 
-[node name="Button18" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button18" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=664640660]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "R"
 
-[node name="Button19" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button19" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=1068696183]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "S"
 
-[node name="Button20" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button20" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=1121286536]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "T"
 
-[node name="Button21" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button21" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=1753589515]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "U"
 
-[node name="Button22" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button22" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=124205771]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "V"
 
-[node name="Button23" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button23" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=1768529233]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "W"
 
-[node name="Button24" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button24" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=662496042]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "X"
 
-[node name="Button25" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button25" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=1356677110]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "Y"
 
-[node name="Button26" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters"]
+[node name="Button26" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Letters" unique_id=979639742]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "Z"
 
-[node name="Label2" type="Label" parent="Box/Left/Panel/RangeContainer/Margin/Box"]
+[node name="Label2" type="Label" parent="Box/Left/Panel/RangeContainer/Margin/Box" unique_id=1029052447]
 custom_minimum_size = Vector2(128, 64)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -271,64 +271,64 @@ theme_override_styles/normal = SubResource("StyleBoxLine_rro5x")
 text = "Ullus investigandi veri, nisi inveneris, et quaerendi defatigatio turpis est, cum esset accusata et vituperata ab Hortensio. Qui liber cum et mortem contemnit, qua qui est imbutus quietus esse numquam potest. Praeterea bona praeterita grata recordatione renovata delectant. Est autem situm in nobis ut et voluptates et dolores nasci fatemur e corporis."
 autowrap_mode = 2
 
-[node name="Numbers" type="HFlowContainer" parent="Box/Left/Panel/RangeContainer/Margin/Box"]
+[node name="Numbers" type="HFlowContainer" parent="Box/Left/Panel/RangeContainer/Margin/Box" unique_id=1622530301]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/h_separation = 20
 theme_override_constants/v_separation = 20
 last_wrap_alignment = 1
 
-[node name="Button1" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Numbers"]
+[node name="Button1" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Numbers" unique_id=1084149481]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "1"
 
-[node name="Button2" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Numbers"]
+[node name="Button2" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Numbers" unique_id=1342823857]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "2"
 
-[node name="Button3" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Numbers"]
+[node name="Button3" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Numbers" unique_id=966361173]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "3"
 
-[node name="Button4" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Numbers"]
+[node name="Button4" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Numbers" unique_id=1135821390]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "4"
 
-[node name="Button5" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Numbers"]
+[node name="Button5" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Numbers" unique_id=1657075636]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "5"
 
-[node name="Button6" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Numbers"]
+[node name="Button6" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Numbers" unique_id=1695622459]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "6"
 
-[node name="Button7" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Numbers"]
+[node name="Button7" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Numbers" unique_id=143597351]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "7"
 
-[node name="Button8" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Numbers"]
+[node name="Button8" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Numbers" unique_id=982271163]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "8"
 
-[node name="Button9" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Numbers"]
+[node name="Button9" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Numbers" unique_id=1752662561]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "9"
 
-[node name="Button10" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Numbers"]
+[node name="Button10" type="Button" parent="Box/Left/Panel/RangeContainer/Margin/Box/Numbers" unique_id=207064792]
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 text = "0"
 
-[node name="Label3" type="Label" parent="Box/Left/Panel/RangeContainer/Margin/Box"]
+[node name="Label3" type="Label" parent="Box/Left/Panel/RangeContainer/Margin/Box" unique_id=1339418307]
 custom_minimum_size = Vector2(128, 64)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -339,12 +339,12 @@ theme_override_styles/normal = SubResource("StyleBoxLine_rro5x")
 text = "Ullus investigandi veri, nisi inveneris, et quaerendi defatigatio turpis est, cum esset accusata et vituperata ab Hortensio. Qui liber cum et mortem contemnit, qua qui est imbutus quietus esse numquam potest. Praeterea bona praeterita grata recordatione renovata delectant. Est autem situm in nobis ut et voluptates et dolores nasci fatemur e corporis voluptatibus et doloribus -- itaque concedo."
 autowrap_mode = 2
 
-[node name="Box" type="VBoxContainer" parent="Box"]
+[node name="Box" type="VBoxContainer" parent="Box" unique_id=1594567075]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 0
 
-[node name="Label" type="Label" parent="Box/Box"]
+[node name="Label" type="Label" parent="Box/Box" unique_id=1473893605]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_ipgr5")
@@ -352,22 +352,22 @@ text = "Range Nodes"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Container" type="PanelContainer" parent="Box/Box"]
+[node name="Container" type="PanelContainer" parent="Box/Box" unique_id=102826837]
 custom_minimum_size = Vector2(0, 360)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_nwcxb")
 
-[node name="Box" type="VBoxContainer" parent="Box/Box/Container"]
+[node name="Box" type="VBoxContainer" parent="Box/Box/Container" unique_id=1580108158]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Box" type="HBoxContainer" parent="Box/Box/Container/Box"]
+[node name="Box" type="HBoxContainer" parent="Box/Box/Container/Box" unique_id=1782748513]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 12
 
-[node name="VScrollBar" type="VScrollBar" parent="Box/Box/Container/Box/Box"]
+[node name="VScrollBar" type="VScrollBar" parent="Box/Box/Container/Box/Box" unique_id=1845763673]
 layout_mode = 2
 focus_neighbor_top = NodePath(".")
 focus_neighbor_bottom = NodePath(".")
@@ -376,12 +376,12 @@ max_value = 1261.0
 page = 392.0
 custom_step = 12.0
 
-[node name="VSlider" type="VSlider" parent="Box/Box/Container/Box/Box"]
+[node name="VSlider" type="VSlider" parent="Box/Box/Container/Box/Box" unique_id=355918972]
 layout_mode = 2
 max_value = 869.0
 step = 12.0
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="Box/Box/Container/Box/Box"]
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Box/Box/Container/Box/Box" unique_id=502896376]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
@@ -392,7 +392,7 @@ texture_under = ExtResource("2_8du0b")
 texture_progress = ExtResource("2_8du0b")
 tint_under = Color(0.1, 0.1, 0.1, 0.25098)
 
-[node name="HSlider" type="HSlider" parent="Box/Box/Container/Box"]
+[node name="HSlider" type="HSlider" parent="Box/Box/Container/Box" unique_id=422673952]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_neighbor_left = NodePath(".")
@@ -400,7 +400,7 @@ focus_neighbor_right = NodePath(".")
 max_value = 869.0
 step = 12.0
 
-[node name="HScrollBar" type="HScrollBar" parent="Box/Box/Container/Box"]
+[node name="HScrollBar" type="HScrollBar" parent="Box/Box/Container/Box" unique_id=890019912]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_neighbor_left = NodePath(".")
@@ -410,14 +410,14 @@ max_value = 1261.0
 page = 392.0
 custom_step = 12.0
 
-[node name="SpinBox" type="SpinBox" parent="Box/Box/Container/Box"]
+[node name="SpinBox" type="SpinBox" parent="Box/Box/Container/Box" unique_id=1439576063]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 8
 max_value = 869.0
 step = 12.0
 
-[node name="ProgressBar" type="ProgressBar" parent="Box/Box/Container/Box"]
+[node name="ProgressBar" type="ProgressBar" parent="Box/Box/Container/Box" unique_id=1567071681]
 layout_mode = 2
 max_value = 869.0
 step = 0.0
