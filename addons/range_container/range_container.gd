@@ -4,15 +4,26 @@
 class_name RangeContainer extends ScrollContainer
 
 
-## A [ScrollContainer] that can be controlled by external [Range] nodes.
-
+## A [ScrollContainer] that can be controlled by shared Range nodes.
+##
+## [RangeContainer] expands upon the functionality of [ScrollContainer] by exposing
+## the focus mode of the scroll bars, adding options for automatic tweening when a
+## child node gains focus, and allowing it to be controlled by shared [Range] nodes.
 
 @export_group("Shared Range Nodes", "shared_")
 
-## [Range] node bound to the [HScrollBar] of the container.
-@export var shared_horizontal_range: Array[Range]: get = get_shared_horizontal_range, set = set_shared_horizontal_range 
+## [Range] node bound to the [HScrollBar] of the container.[br][br]
+## [b]Note:[/b] This property has some key differences from [method Range.share]:[br][br]
+## [b]•[/b] Any [ProgressBar], [Slider] or [TextureProgressBar] assigned to this property
+## has its [member Range.page] and [member Range.max_value] automatically offset, allowing
+## it to reach its maximum value when a [ScrollBar] reaches the end.[br][br]
+## [b]•[/b] The [member Range.step] and [member ScrollBar.custom_step] properties of
+## assigned nodes will not reflect changes made to [member scroll_horizontal_custom_step]
+## (and vice-versa).
+@export var shared_horizontal_range: Array[Range]: get = get_shared_horizontal_range, set = set_shared_horizontal_range
 
 ## [Range] node bound to the [VScrollBar] of the container.
+## (See [member shared_horizontal_range])
 @export var shared_vertical_range: Array[Range]: get = get_shared_vertical_range, set = set_shared_vertical_range
 
 @export_group("Scroll Bar Focus Mode", "focus_mode_")
@@ -30,22 +41,21 @@ class_name RangeContainer extends ScrollContainer
 @export_group("Follow Focus Tween", "follow_focus_tween_")
 
 ## If [code]true[/code], the ScrollContainer will use a [Tween] to automatically scroll
-## to focused children (including indirect children) to make sure they are
-## fully visible.[br][br]
+## to focused children (including indirect children) to ensure their visibility.[br][br]
 ## [b]Note:[/b] This property overrides the behaviour of [member focus_mode].
 @export var follow_focus_tween_enabled: bool = true: get = get_follow_focus_tween_enabled, set = set_follow_focus_tween_enabled
 
 ## The amount of time to finish scrolling to focused children.
 ## (See [member follow_focus_tween_enabled])
-@export var follow_focus_tween_duration: float = 0.15: get = get_follow_focus_tween_duration, set = set_follow_focus_tween_duration
+@export_range(0.001, 4096.0, 0.001, "exp", "prefer_slider", "suffix:s") var follow_focus_tween_duration: float = 0.25: get = get_follow_focus_tween_duration, set = set_follow_focus_tween_duration
 
 ## The transition type when scrolling to focused children.
 ## (See [member follow_focus_tween_enabled])
-@export var follow_focus_tween_transition_type := Tween.TransitionType.TRANS_SINE: get = get_follow_focus_tween_transition_type, set = set_follow_focus_tween_transition_type
+@export var follow_focus_tween_transition_type := Tween.TransitionType.TRANS_CUBIC: get = get_follow_focus_tween_transition_type, set = set_follow_focus_tween_transition_type
 
 ## The ease type when scrolling to focused children.
 ## (See [member follow_focus_tween_enabled])
-@export var follow_focus_tween_ease_type := Tween.EaseType.EASE_OUT: get = get_follow_focus_tween_ease_type, set = set_follow_focus_tween_ease_type
+@export var follow_focus_tween_ease_type := Tween.EaseType.EASE_IN_OUT: get = get_follow_focus_tween_ease_type, set = set_follow_focus_tween_ease_type
 
 
 var __tween: Tween
@@ -54,20 +64,11 @@ var __tween: Tween
 #region Signals
 
 func __on_scroll_bar_changed(scroll_bar: ScrollBar) -> void:
+	print("changed ", scroll_bar)
 	for node: Node in (shared_horizontal_range if scroll_bar == HScrollBar else shared_vertical_range):
 		var range := node as Range
 		
 		if is_instance_valid(range):
-			if range is ScrollBar:
-				(range as ScrollBar).custom_step = scroll_bar.custom_step
-				range.step = scroll_bar.step
-			elif range is Slider:
-				range.step = maxf(0.0, scroll_bar.custom_step)
-			elif range is SpinBox:
-				range.step = 1.0 if scroll_bar.custom_step <= 0.0 else scroll_bar.custom_step
-			else:
-				range.step = scroll_bar.step
-				
 			range.min_value = scroll_bar.min_value
 			range.max_value = scroll_bar.max_value - (scroll_bar.page * float(range is not ScrollBar))
 			range.page = scroll_bar.page * float(range is ScrollBar)
