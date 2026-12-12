@@ -64,10 +64,7 @@ var __tween: Tween
 #region Signals
 
 func __on_scroll_bar_changed(scroll_bar: ScrollBar) -> void:
-	print("changed ", scroll_bar)
-	for node: Node in (shared_horizontal_range if scroll_bar == HScrollBar else shared_vertical_range):
-		var range := node as Range
-		
+	for range: Range in (shared_horizontal_range if scroll_bar == HScrollBar else shared_vertical_range):
 		if is_instance_valid(range):
 			range.min_value = scroll_bar.min_value
 			range.max_value = scroll_bar.max_value - (scroll_bar.page * float(range is not ScrollBar))
@@ -118,6 +115,9 @@ func _notification(what: int) -> void:
 		v_scroll_bar.value_changed.connect(__on_scroll_bar_value_changed.bind(v_scroll_bar))
 		
 		get_viewport().gui_focus_changed.connect(__on_gui_focus_changed)
+		
+		set_deferred(&"scroll_horizontal", scroll_horizontal)
+		set_deferred(&"scroll_vertical", scroll_vertical)
 
 #endregion
 #region Getters & Setters
