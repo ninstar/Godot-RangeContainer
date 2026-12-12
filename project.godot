@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="RangeContainer"
-config/description="A ScrollContainer that can be controlled by external Range nodes."
+config/description="A ScrollContainer that can be controlled by shared Range nodes."
 config/tags=PackedStringArray("addon")
 run/main_scene="res://examples/range_container/scene.tscn"
 config/features=PackedStringArray("4.8")
