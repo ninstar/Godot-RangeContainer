@@ -1,20 +1,31 @@
 # RangeContainer
 
-A ScrollContainer that can be controlled by shared Range nodes.
-
 <img src="./examples/range_container/screenshot.svg" alt="Example" width="100%">
 
----
+# Description
 
-This add-on expands upon the functionality of the **ScrollContainer** class by:
-- [x] Exposing the **focus mode** of the scroll bars.
-- [x] Adding options for **automatic tweening** when a child node gains focus.
-- [x] Allowing the container to be **controlled by shared Range nodes**.
+**A ScrollContainer that can be controlled by shared Range nodes.**
 
----
+**RangeContainer** expands upon the functionality of [ScrollContainer][scrollcontainer] by exposing the focus mode of internal scroll bars, adding options for automatic tweening when a child node gains focus, and allowing it to be controlled by shared [Range][range] nodes.
 
-<p align="center"><a href="https://store.godotengine.org/asset/ninstar/range-container/"><img src="https://github.com/ninstar/gdProject/raw/refs/heads/main/.github/store.svg" alt="Available on Godot Asset Store"></a></p>
+**Key differences from using [Range.share][range-share] with a regular ScrollContainer:**
+- Any **ProgressBar**, **Slider** or **TextureProgressBar** assigned to it has its ``page`` and ``max_value`` automatically offset, allowing it to reach its maximum value when a **ScrollBar** reaches the end.
+- The ``step`` and ``custom_step`` properties of assigned nodes will not reflect changes made to ``scroll_horizontal_custom_step`` or ``scroll_vertical_custom_step`` (and vice-versa), allowing each node to have its own amount of steps.
 
-> [!TIP]
-> - All relevant information on how to use this add-on is available via <img src="https://github.com/godotengine/godot/raw/master/editor/icons/HelpSearch.svg" width="16px"> **Search Help**.
-> - This add-on is also provided as part of a larger Godot project. [Learn more about <img src="https://raw.githubusercontent.com/ninstar/gdProject/refs/heads/main/main/icon.svg" width="16px"> **gdProject**](https://github.com/ninstar/gdProject).
+> [!IMPORTANT]
+> Once enabled in your project, all relevant information on how to use this add-on can be accessed via <img src="https://github.com/godotengine/godot/raw/master/editor/icons/HelpSearch.svg" width="16px"> **Search Help**.
+
+## Download
+
+Get it from the [latest release][latest] page or from the [Godot Asset Store][page].
+
+[![Asset Store Page](https://github.com/ninstar/gdProject/raw/refs/heads/main/.github/store.svg)][page]
+
+> [!NOTE]
+> This add-on is also provided as part of a **larger collection of Godot add-ons**: [**github.com/ninstar/gdProject**](https://github.com/ninstar/gdProject)
+
+[latest]: https://github.com/ninstar/Godot-RangeContainer/releases/latest
+[page]: https://store.godotengine.org/asset/ninstar/range-container
+[scrollcontainer]: https://docs.godotengine.org/en/stable/classes/class_scrollcontainer.html
+[range]: https://docs.godotengine.org/en/stable/classes/class_range.html
+[range-share]: https://docs.godotengine.org/en/stable/classes/class_range.html#class-range-method-share
