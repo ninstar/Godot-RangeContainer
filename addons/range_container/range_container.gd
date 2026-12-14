@@ -6,20 +6,23 @@ class_name RangeContainer extends ScrollContainer
 
 ## A [ScrollContainer] that can be controlled by shared Range nodes.
 ##
-## [RangeContainer] expands upon the functionality of [ScrollContainer] by exposing
-## the focus mode of the scroll bars, adding options for automatic tweening when a
-## child node gains focus, and allowing it to be controlled by shared [Range] nodes.
+## [RangeContainer] expands upon the functionality of [ScrollContainer] by
+## exposing the focus mode of internal scroll bars, adding options for
+## automatic tweening when a child node gains focus, and allowing it to be
+## controlled by shared [Range] nodes.
 
 @export_group("Shared Range Nodes", "shared_")
 
 ## [Range] node bound to the [HScrollBar] of the container.[br][br]
-## [b]Note:[/b] This property has some key differences from [method Range.share]:[br][br]
-## [b]•[/b] Any [ProgressBar], [Slider] or [TextureProgressBar] assigned to this property
-## has its [member Range.page] and [member Range.max_value] automatically offset, allowing
-## it to reach its maximum value when a [ScrollBar] reaches the end.[br][br]
-## [b]•[/b] The [member Range.step] and [member ScrollBar.custom_step] properties of
-## assigned nodes will not reflect changes made to [member scroll_horizontal_custom_step]
-## (and vice-versa).
+## [b]Note:[/b] This property has some key differences from
+## [method Range.share]:[br][br]
+## [b]•[/b] Any [ProgressBar], [Slider] or [TextureProgressBar] assigned to
+## this property has its [member Range.page] and [member Range.max_value]
+## automatically offset, allowing it to reach its maximum value when a
+## [ScrollBar] reaches the end.[br][br]
+## [b]•[/b] The [member Range.step] and [member ScrollBar.custom_step]
+## properties of assigned nodes will not reflect changes made to
+## [member scroll_horizontal_custom_step] (and vice-versa).
 @export var shared_horizontal_range: Array[Range]: get = get_shared_horizontal_range, set = set_shared_horizontal_range
 
 ## [Range] node bound to the [VScrollBar] of the container.
@@ -40,8 +43,9 @@ class_name RangeContainer extends ScrollContainer
 
 @export_group("Follow Focus Tween", "follow_focus_tween_")
 
-## If [code]true[/code], the ScrollContainer will use a [Tween] to automatically scroll
-## to focused children (including indirect children) to ensure their visibility.[br][br]
+## If [code]true[/code], the ScrollContainer will use a [Tween] to
+## automatically scroll to focused children (including indirect children)
+## to ensure their visibility.[br][br]
 ## [b]Note:[/b] This property overrides the behaviour of [member focus_mode].
 @export var follow_focus_tween_enabled: bool = true: get = get_follow_focus_tween_enabled, set = set_follow_focus_tween_enabled
 
